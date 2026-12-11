@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teppala Vahini | Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg: #080b16;
+  --card: #111827;
+  --cyan: #00d9ff;
+  --purple: #8b5cf6;
+  --white: #f1f5f9;
+  --muted: #a1a1aa;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.7;
+}
+
+.container {
+  width: 88%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+section {
+  padding: 90px 0;
+  scroll-margin-top: 75px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 40px;
+}
+
+.section-title span,
+.highlight {
+  color: var(--cyan);
+}
+
+/* NAVIGATION */
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(8,11,22,0.96);
+  border-bottom: 1px solid #263248;
+}
+
+nav {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: var(--cyan);
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.menu-btn {
+  display: none;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HOME */
+
+#home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 120px;
+  background:
+    radial-gradient(circle at 80% 25%, #17264a, transparent 35%),
+    var(--bg);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-content h3 {
+  color: var(--cyan);
+  font-size: 20px;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 6vw, 62px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.hero-content h2 {
+  color: var(--purple);
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.hero-content p {
+  color: var(--muted);
+  max-width: 620px;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--cyan);
+  border-radius: 7px;
+  color: var(--cyan);
+  text-decoration: none;
+  transition: .3s;
+  cursor: pointer;
+  background: transparent;
+  font-size: 14px;
+}
+
+.btn.primary {
+  background: var(--cyan);
+  color: #06101b;
+  font-weight: bold;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px #00d9ff30;
+}
+
+/* PROFILE PHOTO */
+
+.profile-area {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.profile-circle {
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  border: 4px solid var(--cyan);
+  overflow: hidden;
+  background: linear-gradient(135deg, #17264a, #351b61);
+  box-shadow: 0 0 40px #00d9ff35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+}
+
+.profile-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.profile-placeholder {
+  font-size: 75px;
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+.upload-btn {
+  margin-top: 18px;
+}
+
+/* ABOUT */
+
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.about-content p {
+  margin-bottom: 15px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.skill-card {
+  background: var(--card);
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #263248;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+}
+
+.skill-card h3 {
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.project-card {
+  background: var(--card);
+  padding: 27px;
+  border: 1px solid #263248;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+}
+
+.project-card h3 {
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.tag {
+  display: inline-block;
+  background: #25314a;
+  color: #c4b5fd;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 3px;
+}
+
+/* EDUCATION AND INTERNSHIP */
+
+.timeline {
+  max-width: 800px;
+  margin: auto;
+}
+
+.timeline-card {
+  background: var(--card);
+  padding: 25px;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--cyan);
+  border-radius: 8px;
+}
+
+.timeline-card h3 {
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.timeline-card p {
+  color: var(--muted);
+}
+
+/* INTERESTS */
+
+.interest-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.interest-list span {
+  background: var(--card);
+  border: 1px solid #263248;
+  color: var(--cyan);
+  padding: 12px 20px;
+  border-radius: 25px;
+}
+
+/* CONTACT */
+
+.contact-content {
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+}
+
+.contact-content p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.contact-links a {
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  padding: 10px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.contact-links a:hover {
+  background: var(--cyan);
+  color: #06101b;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #05070e;
+  border-top: 1px solid #20283a;
+  color: var(--muted);
+}
+
+footer span {
+  color: var(--cyan);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+    background: #101827;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .profile-circle {
+    width: 210px;
+    height: 210px;
+  }
+
+  .profile-placeholder {
+    font-size: 60px;
+  }
+
+  .section-title {
+    font-size: 29px;
+  }
+}
+
+@media(max-width: 450px) {
+  .container {
+    width: 92%;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">TEPPALA VAHINI</a>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#internship">Internship</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<section id="home">
+  <div class="container hero">
+
+    <div class="hero-content">
+      <h3>Hello, Welcome to My Portfolio!</h3>
+
+      <h1>I'm <span class="highlight">Teppala Vahini</span></h1>
+
+      <h2>Data Science Student | Aspiring AI Professional</h2>
+
+      <p>
+        I am a B.Tech Data Science student passionate about Artificial
+        Intelligence, Machine Learning, Generative AI and Data Analytics.
+        I enjoy exploring new technologies and building solutions
+        that address real-world problems.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn primary">Explore My Projects</a>
+        <a href="#contact" class="btn">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="profile-area">
+      <div class="profile-circle">
+        <span class="profile-placeholder" id="placeholder">TV</span>
+        <img id="profileImage" alt="Teppala Vahini profile photo">
+      </div>
+
+      <input
+        type="file"
+        id="photoInput"
+        accept="image/*"
+        hidden
+      >
+
+      <button class="btn upload-btn" id="uploadBtn">
+        Upload My Photo
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-content">
+      <p>
+        I am Teppala Vahini, a third-year B.Tech student specializing
+        in Computer Science and Engineering (Data Science).
+      </p>
+
+      <p>
+        I am interested in Artificial Intelligence, Machine Learning,
+        Generative AI, Data Analytics and emerging technologies.
+        I enjoy building projects and learning through practical experience.
+      </p>
+
+      <p>
+        My long-term ambition is to become an entrepreneur and build
+        innovative solutions that create meaningful impact.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Programming</h3>
+        <p>Python, C, Java, R</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Data Science</h3>
+        <p>Data Analysis, Machine Learning, NLP</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Generative AI</h3>
+        <p>Generative AI concepts and applications</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Data Tools</h3>
+        <p>SQL, Excel, Power BI</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Web Technologies</h3>
+        <p>HTML, CSS</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Core Concepts</h3>
+        <p>DSA, Computer Networks, Data Engineering</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <p>Git, GitHub</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Professional Skills</h3>
+        <p>Communication, Problem Solving, Collaboration</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Bharat Suraksha Connect</h3>
+
+        <p>
+          A concept for a platform designed to support Indians living
+          abroad during emergencies. Proposed features include SOS
+          support, embassy discovery, crisis alerts and location-based
+          safety information.
+        </p>
+
+        <span class="tag">Social Impact</span>
+        <span class="tag">Technology</span>
+        <span class="tag">Safety</span>
+      </div>
+
+      <div class="project-card">
+        <h3>AquaSense</h3>
+
+        <p>
+          A Streamlit-based student prototype for monitoring water
+          purifier maintenance. It uses simulated usage data and
+          installation duration to display maintenance indicators.
+        </p>
+
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Dashboard</span>
+      </div>
+
+      <div class="project-card">
+        <h3>Smart Spam Detection</h3>
+
+        <p>
+          A project exploring Machine Learning and Natural Language
+          Processing approaches to identify and classify spam messages.
+        </p>
+
+        <span class="tag">Machine Learning</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Python</span>
+      </div>
+
+      <div class="project-card">
+        <h3>FocusDesk</h3>
+
+        <p>
+          A personal productivity project developed using HTML,
+          CSS and JavaScript. A project to explore web development
+          and productivity-focused interfaces.
+        </p>
+
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+  <div class="container">
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="timeline">
+      <div class="timeline-card">
+        <h3>B.Tech – CSE (Data Science)</h3>
+        <p>ISTS Women's Engineering College</p>
+        <p>Expected Graduation: 2028</p>
+        <p>CGPA: 7.4</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIP -->
+
+<section id="internship">
+  <div class="container">
+    <h2 class="section-title">Internship <span>Experience</span></h2>
+
+    <div class="timeline">
+      <div class="timeline-card">
+        <h3>Generative AI Intern</h3>
+        <p>Blackbucks</p>
+        <p>
+          Gained exposure to Generative AI tools and applications,
+          including prompt engineering, through project-based learning.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+
+<section id="interests">
+  <div class="container">
+    <h2 class="section-title">Areas of <span>Interest</span></h2>
+
+    <div class="interest-list">
+      <span>Artificial Intelligence</span>
+      <span>Machine Learning</span>
+      <span>Generative AI</span>
+      <span>Data Analytics</span>
+      <span>Data Engineering</span>
+      <span>Entrepreneurship</span>
+      <span>Technology Innovation</span>
+      <span>Startup Ecosystems</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <div class="contact-content">
+      <p>
+        I am interested in connecting with people passionate about
+        technology, research, innovation and entrepreneurship.
+        Feel free to reach out!
+      </p>
+
+      <div class="contact-links">
+
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=teppalavahini27@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer">
+          Email Me
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/t-vahini-865412381/"
+          target="_blank"
+          rel="noopener noreferrer">
+          LinkedIn
+        </a>
+
+        <a
+          href="https://github.com/vahini-analytics"
+          target="_blank"
+          rel="noopener noreferrer">
+          GitHub
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>Designed and Built by <span>Teppala Vahini</span></p>
+  <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+  // Mobile navigation
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+
+    menuBtn.textContent =
+      navLinks.classList.contains("active") ? "×" : "☰";
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
+      navLinks.classList.remove("active");
+      menuBtn.textContent = "☰";
+    });
+  });
+
+  // Profile photo upload and save
+  const photoInput = document.getElementById("photoInput");
+  const uploadBtn = document.getElementById("uploadBtn");
+  const profileImage = document.getElementById("profileImage");
+  const placeholder = document.getElementById("placeholder");
+
+  function showPhoto(photoData) {
+    profileImage.src = photoData;
+    profileImage.style.display = "block";
+    placeholder.style.display = "none";
+  }
+
+  // Restore previously selected photo
+  const savedPhoto = localStorage.getItem("vahiniProfilePhoto");
+
+  if (savedPhoto) {
+    showPhoto(savedPhoto);
+  }
+
+  uploadBtn.addEventListener("click", function() {
+    photoInput.click();
+  });
+
+  photoInput.addEventListener("change", function() {
+    const file = photoInput.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select an image file.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      const photoData = event.target.result;
+
+      try {
+        localStorage.setItem("vahiniProfilePhoto", photoData);
+        showPhoto(photoData);
+        alert("Your profile photo has been saved!");
+      } catch (error) {
+        showPhoto(photoData);
+        alert("Photo displayed, but browser storage is full. It may not remain after closing the browser.");
+      }
+    };
+
+    reader.readAsDataURL(file);
+  });
+</script>
+
+</body>
+</html>
